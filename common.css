@@ -1,0 +1,285 @@
+
+/* Global theme colors used across the whole site */
+:root {
+    --bg: #fffaf0;
+    --card: #fff4d6;
+    --accent: #eb812a;
+    --text: #111111;
+    --muted: #8c400d;
+}
+
+@font-face {
+    font-family: "AmaticSC-Bold";
+    src: url("assets/fonts/AmaticSC-Bold.ttf") format("truetype");
+    font-weight: 1100;
+    font-style: bold;
+}
+
+@font-face {
+    font-family: "Fredoka";
+    src: url("assets/fonts/Fredoka-Bold.ttf") format("truetype");
+    font-weight: 1100;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Lato";
+    src: url("assets/fonts/Lato-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+}
+/* Keep sizing predictable for all elements */
+* {
+    box-sizing: border-box;
+}
+
+/* Base page text and overall document sizing */
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+    color: var(--text);
+    font-family: "Lato", Inter, Arial, sans-serif;
+}
+
+/* Site background image and paper-like atmosphere */
+body {
+    position: relative;
+    overflow-x: hidden;
+    background-color: #f4efe6;
+    background-image: url('assets/images/paper.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/* Soft overlay to keep the page readable over the background */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(rgba(255, 250, 242, 0.28), rgba(244, 233, 214, 0.18));
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Sticky navigation bar wrapper */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 10px 0 8px;
+}
+
+/* Shared container width for the header and page content */
+.topbar-inner,
+.page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 16px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Layout and glass-style look for the navbar */
+.topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #1f1812;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    border: 1px solid rgba(24, 20, 16, 0.1);
+    border-radius: 20px;
+    background: rgba(255, 250, 240, 0.84);
+    box-shadow: 0 12px 34px rgba(17, 17, 17, 0.12);
+    backdrop-filter: blur(14px) saturate(1.1);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+}
+
+/* Brand title alignment inside the navbar */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Large site name styling */
+.page-name {
+    font-family: "AmaticSC-Bold", Fredoka, Inter, sans-serif;
+    font-size: 52px;
+    line-height: 1;
+    display: block;
+}
+
+/* Remove link styling from the brand title */
+.brand-link,
+.brand-link:link,
+.brand-link:visited,
+.brand-link:hover,
+.brand-link:active {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Remove default focus ring on the brand link */
+.brand-link:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* Horizontal navigation menu layout */
+.nav-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+/* Individual navigation link styling */
+.nav-link {
+    position: relative;
+    color: #1a1712;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: 0.01em;
+    padding: 6px 2px;
+    transition: color 0.18s ease;
+}
+
+/* Hover and focus state for navigation links */
+.nav-link:hover,
+.nav-link:focus {
+    color: #000000;
+}
+
+/* Underline animation for navigation links */
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.28s ease;
+    border-radius: 2px;
+}
+
+/* Reveal the underline on hover or focus */
+.nav-link:hover::after,
+.nav-link:focus::after {
+    transform: scaleX(1);
+}
+
+/* Main content wrapper keeps the page above the background layers */
+.page {
+    position: relative;
+    z-index: 1;
+    min-height: calc(100vh - 72px);
+}
+
+/* Reusable card-style container used by forms and status screens */
+.card-shell {
+    width: min(100%, 640px);
+    margin: 0 auto;
+    padding: 28px;
+    border-radius: 24px;
+    border: 1px solid rgba(24, 20, 16, 0.1);
+    background: #fff9ef;
+    box-shadow: 0 18px 42px rgba(17, 17, 17, 0.12);
+    box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+    .card-shell {
+        padding: 20px;
+        border-radius: 20px;
+    }
+}
+
+/* Shared button styles used across the site */
+.submit-button,
+.results-button,
+.btn,
+.btnn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 16px;
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid transparent;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.submit-button:hover,
+.results-button:hover,
+.btn:hover,
+.btnn:hover,
+.submit-button:focus,
+.results-button:focus,
+.btn:focus,
+.btnn:focus {
+    cursor: pointer;
+    background: #c84b4b;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(235, 129, 42, 0.28);
+}
+
+
+/* Shared section spacing for content pages */
+.results-section,
+.submit-section,
+.feedback-section {
+    padding: 24px 0;
+}
+
+/* Main page heading style for results, submit, and feedback pages */
+.results-section h1,
+.submit-section h1,
+.feedback-section h1 {
+    margin: 0;
+    font-family: "Fredoka", Fredoka, Inter, sans-serif;
+    font-size: clamp(42px, 5vw, 64px);
+    line-height: 1;
+    color: #111111;
+}
+
+/* Limit text width for readable intro paragraphs */
+.results-section .hero-text,
+.submit-section .hero-text,
+.feedback-section .hero-text {
+    max-width: 760px;
+}
+
+/* Tablet and smaller screen adjustments */
+@media (max-width: 900px) {
+    .topbar-inner,
+    .page {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .topbar-inner {
+        border-radius: 18px;
+    }
+}
+
+/* Mobile-friendly spacing and text sizing */
+@media (max-width: 640px) {
+    .nav-links {
+        gap: 12px;
+    }
+
+    .page-name {
+        font-size: 24px;
+    }
+}

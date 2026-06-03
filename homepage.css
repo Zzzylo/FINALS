@@ -1,0 +1,371 @@
+/* Main landing-page hero layout */
+.hero {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    align-items: center;
+    min-height: 808px;
+}
+
+/* Section below the hero that explains the site */
+.feature-section {
+    padding: 24px 0 64px;
+}
+
+/* Heading area for the feature cards */
+.feature-header {
+    max-width: 760px;
+    margin-bottom: 24px;
+}
+
+/* Feature section title styling */
+.feature-header h2 {
+    margin: 0;
+    font-family: "Lato", Fredoka, Inter, sans-serif;
+    font-size: clamp(38px, 4.4vw, 60px);
+    font-weight: 900;
+    line-height: 1.05;
+}
+
+/* Supporting text under the feature heading */
+.feature-intro {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+/* Three-card layout for the example posts */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* Paper-style card design for each feature item */
+.paper-card {
+    position: relative;
+    padding: 26px 24px 28px;
+    border-radius: 20px 24px 18px 22px;
+    background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.96), rgba(255, 247, 229, 0.94) 72%),
+        #fffdf8;
+    border: 2px solid rgba(24, 20, 16, 0.88);
+    box-shadow:
+        6px 6px 0 rgba(24, 20, 16, 0.92),
+        0 18px 40px rgba(17, 17, 17, 0.08);
+    transform-origin: center bottom;
+    overflow: hidden;
+}
+
+
+/* Small corner detail to mimic a taped paper note */
+.paper-card::after {
+    content: "";
+    position: absolute;
+    right: 16px;
+    bottom: 15px;
+    width: 72px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid rgba(24, 20, 16, 0.15);
+    border-top-color: transparent;
+    border-left-color: transparent;
+    transform: rotate(-10deg);
+    opacity: 0.7;
+}
+
+/* Card heading style */
+.paper-card h3 {
+    margin: 8px 0 10px;
+    font-family: "Lato", Fredoka, Inter, sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: #111111;
+}
+
+/* Body text inside each card */
+.paper-card p {
+    margin: 0;
+    color: #6f6554;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.65;
+}
+
+/* Message preview block inside each card */
+.paper-card .visual-message {
+    position: static;
+    top: auto;
+    right: auto;
+    max-width: none;
+    margin: 22px auto 0;
+    padding: 16px 18px;
+    width: min(100%, 260px);
+    border-radius: 18px;
+    background: linear-gradient(180deg, #3f4a56, #313b45);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: left;
+}
+
+/* First card message color variation */
+.feature-grid .paper-card:nth-child(1) .visual-message {
+    background: linear-gradient(180deg, #4d5966, #3a4450);
+}
+
+/* Second card message color variation */
+.feature-grid .paper-card:nth-child(2) .visual-message {
+    background: linear-gradient(180deg, #5d4f63, #49414f);
+}
+
+/* Third card message color variation */
+.feature-grid .paper-card:nth-child(3) .visual-message {
+    background: linear-gradient(180deg, #55665b, #425048);
+}
+
+/* Small category label badge */
+.paper-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 11px;
+    border-radius: 100px;
+    background: rgba(255, 214, 102, 0.42);
+    color: #000000;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1.5px solid rgba(24, 20, 16, 0.78);
+    box-shadow: 2px 2px 0 rgba(24, 20, 16, 0.9);
+}
+
+/* Left-tilted card position */
+.paper-card--tilt-left {
+    transform: rotate(-3deg);
+}
+
+
+/* Right-tilted card position */
+.paper-card--tilt-right {
+    transform: rotate(3deg);
+}
+
+/* Keep card text above the decorative layers */
+.paper-card p:not(.paper-label) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Keep the heading and label above the card decorations */
+.paper-card h3,
+.paper-card .paper-label {
+    position: relative;
+    z-index: 1;
+}
+
+
+
+/* Text block on the left side of the hero */
+.hero-copy {
+    max-width: 540px;
+}
+
+/* Small section label above the hero title */
+.eyebrow {
+    margin: 0 0 14px;
+    color: var(--accent);
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+/* Main hero title */
+.hero-copy h1 {
+    margin: 0;
+    font-family: "Fredoka", Inter, sans-serif;
+    font-size: 82px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Shared muted text for hero and caption copy */
+.hero-text,
+.subject-line,
+.visual-caption span {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* Main supporting paragraph under the hero title */
+.hero-text,
+.subject-line {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 18px 0 0;
+}
+
+/* Button row beneath the hero text */
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+}
+
+/* Right-side visual panel in the hero */
+.hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 620px;
+}
+
+/* Card container around the hero illustration */
+.visual-container {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    padding: 22px;
+    border-radius: 28px;
+    background: #fffdf8;
+    box-shadow: 0 20px 60px rgba(17, 17, 17, 0.08);
+    border: 1px solid rgba(17, 17, 17, 0.05);
+}
+
+/* Floating speech bubble inside the hero image area */
+.visual-message {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    max-width: 180px;
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: #3f4a56;
+    color: #fff;
+    font-size: 15px;
+    line-height: 1.4;
+    box-shadow: 0 14px 28px rgba(17, 17, 17, 0.14);
+}
+
+/* Frame that contains the main illustration */
+.visual-frame {
+    position: relative;
+    height: 420px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #f7f0df;
+    margin-top: 96px;
+}
+
+/* Background image for the hero illustration */
+.visual-image {
+    position: absolute;
+    inset: 0;
+    background: url('assets/images/panget.jpg') center/cover;
+}
+
+/* Caption below the hero illustration */
+.visual-caption {
+    margin-top: 18px;
+}
+
+/* Strong text inside the caption */
+.visual-caption strong {
+    display: block;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+/* Tablet layout for the homepage */
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        min-height: auto;
+    }
+
+    .hero-copy {
+        max-width: 100%;
+    }
+
+    .hero-visual {
+        min-height: 460px;
+    }
+
+    .visual-container {
+        max-width: 100%;
+    }
+
+    .visual-frame {
+        margin-top: 86px;
+        height: 380px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .paper-card,
+    .paper-card--tilt-left,
+    .paper-card--straight,
+    .paper-card--tilt-right {
+        transform: none;
+    }
+
+    .paper-card::after {
+        width: 58px;
+        height: 30px;
+    }
+
+    .paper-card .visual-message {
+        width: 100%;
+    }
+}
+
+/* Mobile layout for the homepage */
+@media (max-width: 640px) {
+    .hero-copy h1 {
+        font-size: 58px;
+    }
+
+    .hero-text,
+    .subject-line {
+        font-size: 16px;
+    }
+
+    .visual-frame {
+        height: 320px;
+        margin-top: 78px;
+    }
+
+    .visual-message {
+        top: 18px;
+        right: 18px;
+        max-width: 150px;
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+
+    .feature-section {
+        padding-bottom: 48px;
+    }
+
+    .paper-card {
+        padding: 22px 20px 24px;
+    }
+
+    .paper-card h3 {
+        font-size: 23px;
+    }
+
+    .paper-card .visual-message {
+        padding: 14px 16px;
+        font-size: 14px;
+    }
+}

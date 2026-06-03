@@ -1,0 +1,170 @@
+/* Styles used by feedback.php - trimmed for final delivery */
+
+.feedback-title {
+  text-align: center;
+}
+
+.mainBox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  padding: 20px;
+}
+
+.mainBox h1 {
+  text-align: center;
+}
+
+.contacts-box {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sub-box {
+  display: flex;
+  flex-direction: row;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.jeboy-contacts {
+  padding: 12px;
+  text-align: center;
+}
+
+/* Make each contact card take up half the row on wide screens */
+.sub-box .jeboy-contacts {
+  flex: 1 1 calc(50% - 18px);
+  box-sizing: border-box;
+}
+
+.jeboy-pic,
+.jeboy-contacts img {
+  width: 320px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  margin: 0 auto 12px;
+}
+
+.jeboy-contacts a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.jeboy-contacts h2 {
+    color: #1a1a1a;
+  font-size: 24px;
+  margin: 8px 0;
+}
+
+.jeboy-contacts p {
+  color: #e05f5f;
+  font-size: 16px;
+  margin: 6px 0;
+}
+
+.jeboy-contacts li {
+  font-size: 16px;
+  list-style: none;
+  padding-left: 0;
+  margin: 6px 0;
+}
+
+.jeboy-contacts i {
+  margin-right: 8px;
+}
+
+.form-box {
+  padding: 18px;
+  margin: 20px;
+  border-radius: 8px;
+}
+
+.form-box h2 {
+  text-align: center;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.form-box label {
+  display: block;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+  margin-top: 10px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.form-box label:first-of-type {
+  margin-top: 0;
+}
+
+.form-box input[type="text"],
+.form-box input[type="email"],
+.form-box input[type="number"],
+.form-box textarea {
+width: min(100%, 640px);
+    margin: 0 auto;
+    padding: 28px;
+    border-radius: 24px;
+    border: 1px solid #000000;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 18px 42px rgba(17, 17, 17, 0.12);
+    box-sizing: border-box;
+}
+
+.form-box textarea {
+  min-height: 100px;
+}
+
+.form-box input:focus,
+.form-box textarea:focus {
+  outline: none;
+  border-color: #c84b4b;
+  background-color: #fefbf7;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #b0b0b0;
+}
+
+.form-box button {
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* small helper for the button container used in the form */
+.button-container {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.fa-square-facebook {
+  color: #3b5998;
+}
+
+.fa-square-instagram {
+  color: #e4405f;
+}
+
+.fa-square-github {
+  color: #333333;
+}
+@media (max-width: 900px) {
+  .sub-box .jeboy-contacts {
+    flex: 1 1 100%;
+  }
+  .sub-box {
+    gap: 12px;
+  }
+}

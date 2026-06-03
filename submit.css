@@ -1,0 +1,116 @@
+/* Center the submit and result pages inside the shared page shell. */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 56px;
+}
+
+/* Keep the form and results container centered and readable. */
+.form-container,
+.container {
+  width: min(100%, 640px);
+  margin: 0 auto;
+  padding: 28px;
+  border-radius: 24px;
+  border: 1px solid rgba(24, 20, 16, 0.1);
+  background: rgba(255, 250, 240, 0.9);
+  box-shadow: 0 18px 42px rgba(17, 17, 17, 0.12);
+}
+
+/* Make the results box scroll instead of stretching the whole page. */
+.container {
+  max-height: calc(100vh - 170px);
+  overflow-y: auto;
+}
+
+/* Keep the main headings centered on the submit pages. */
+.form-container h2,
+.container h2,
+.page > h2 {
+  margin: 0 0 18px;
+  font-family: "Fredoka", Inter, sans-serif;
+  font-size: clamp(30px, 3.4vw, 44px);
+  line-height: 1.05;
+  text-align: center;
+}
+
+/* Form fields stay readable and aligned inside the centered card. */
+.form-container label {
+  display: block;
+  margin: 0 0 8px;
+  font-weight: 800;
+  color: #392d20;
+  text-align: left;
+}
+
+.form-container input[type="text"],
+.form-container input[type="email"],
+.form-container textarea {
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid rgba(24, 20, 16, 0.18);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #1b1712;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.form-container textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.form-container input:focus,
+.form-container textarea:focus {
+  outline: 2px solid rgba(235, 129, 42, 0.28);
+  outline-offset: 2px;
+  border-color: rgba(235, 129, 42, 0.7);
+}
+
+.form-container button {
+  min-width: 160px;
+}
+
+.container {
+  text-align: center;
+}
+
+.container p {
+  margin: 0 0 25px;
+  color: #4f4337;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.message {
+  text-align: left;
+  padding: 18px 0;
+  border-top: 1px solid rgba(24, 20, 16, 0.12);
+}
+
+.message p {
+  margin: 0 0 10px;
+  color: #3d3429;
+  line-height: 1.6;
+}
+
+.message p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .form-container,
+  .container {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .form-container button,
+  .container .btn,
+  .message .btn {
+    width: 100%;
+  }
+}
